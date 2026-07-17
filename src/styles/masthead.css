@@ -1,0 +1,118 @@
+/* === Site masthead — news-style branding === */
+.site-masthead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* Typographic wordmark — navbar & footer */
+.site-masthead--type .site-masthead__wordmark {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.site-masthead--light .site-masthead__wordmark {
+  color: #ffffff;
+}
+
+.site-masthead__rule {
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-top: 5px;
+  background: linear-gradient(
+    to right,
+    var(--band-warm) 0%,
+    var(--band-warm) 33.33%,
+    var(--band-neutral) 33.33%,
+    var(--band-neutral) 66.66%,
+    var(--band-cool) 66.66%,
+    var(--band-cool) 100%
+  );
+}
+
+/* Signature wordmark — navbar chrome */
+.site-masthead--sign {
+  overflow: visible;
+}
+
+.site-masthead--sign .site-masthead__sign {
+  display: block;
+  width: auto;
+  height: 46px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.site-masthead--sign.site-masthead--light .site-masthead__sign {
+  filter: brightness(0) invert(1);
+}
+
+/* Signature — hero lead */
+.site-masthead--full {
+  overflow: visible;
+}
+
+.site-masthead--full .site-masthead__mark {
+  display: block;
+  width: min(100%, 380px);
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.site-masthead__tagline {
+  display: block;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px solid var(--gov-key);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.site-masthead--light .site-masthead__tagline {
+  color: var(--gov-key-light);
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Chrome placements */
+.navbar__logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.footer__logo {
+  display: inline-flex;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  .site-masthead--full .site-masthead__mark {
+    width: min(100%, 320px);
+  }
+}
+
+@media (max-width: 480px) {
+  .site-masthead--type .site-masthead__wordmark {
+    font-size: 0.92rem;
+  }
+
+  .site-masthead--full .site-masthead__mark {
+    width: min(100%, 280px);
+    max-width: 100%;
+  }
+}

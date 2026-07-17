@@ -1,0 +1,283 @@
+/* === Media feed pages (Videos, Instagram) — content grid only; connect lives in AppShell === */
+.media-feed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--studio-border);
+}
+
+/* Blog-like shell spacing before platform Connect */
+.news-page--videos,
+.news-page--instagram {
+  background: var(--studio-bg);
+  padding-bottom: 32px;
+}
+
+.news-page--videos .news-page__grid--page,
+.news-page--instagram .news-page__grid--page {
+  align-items: start;
+  gap: 24px;
+  background: transparent;
+}
+
+.news-page--videos .news-page__cell--primary,
+.news-page--instagram .news-page__cell--primary {
+  gap: 20px;
+  background: transparent;
+}
+
+.news-page--videos .news-page__cell--primary.news-page__stack > * + *,
+.news-page--instagram .news-page__cell--primary.news-page__stack > * + * {
+  border-top: none;
+}
+
+.news-page--videos .media-feed-grid,
+.news-page--instagram .media-feed-grid {
+  gap: 18px;
+  background: transparent;
+}
+
+.news-page--videos .media-card,
+.news-page--instagram .media-card {
+  border: 1px solid var(--studio-border);
+  box-shadow: 0 2px 8px rgba(26, 20, 16, 0.04);
+}
+
+.news-page--videos .video-card .media-card__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news-page--videos .video-card .media-card__meta {
+  margin-bottom: 12px;
+}
+
+.media-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--white);
+  border: none;
+  overflow: hidden;
+}
+
+.media-card__media {
+  position: relative;
+  display: block;
+  background: #000;
+  line-height: 0;
+}
+
+.media-card__media img {
+  width: 100%;
+  height: 100%;
+  min-height: 158px;
+  object-fit: cover;
+}
+
+.instagram-card__media img {
+  object-position: center;
+}
+
+.media-card__badge {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: rgba(242, 101, 34, 0.92);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.media-card__badge--video {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+}
+
+.media-card__media:hover .media-card__badge--video {
+  transform: translate(-50%, -50%) scale(1.06);
+  background: var(--gov-key);
+}
+
+.media-card__badge--album {
+  top: 10px;
+  right: 10px;
+}
+
+/* Category badge overlaid on video thumbnails (home + videos page) */
+.video-category-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  max-width: calc(100% - 20px);
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(242, 101, 34, 0.96) 0%, rgba(193, 77, 21, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 4px 12px rgba(26, 20, 16, 0.28);
+  color: #fff;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  backdrop-filter: blur(2px);
+}
+
+.media-card:hover .video-category-badge,
+.home-video-showcase__card:hover .video-category-badge,
+.blog-archive-card:hover .video-category-badge {
+  background: linear-gradient(180deg, rgba(0, 129, 51, 0.96) 0%, rgba(0, 102, 41, 0.96) 100%);
+}
+
+.media-card__body {
+  padding: 14px 16px;
+  background: var(--section-cream-bg);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.media-card__tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gov-warm);
+  margin-bottom: 8px;
+}
+
+.media-card__title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.media-card__title a {
+  color: var(--text-primary);
+  transition: color var(--transition);
+}
+
+.media-card__title a:hover {
+  color: var(--gov-key);
+}
+
+.media-card__meta {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.media-card__desc {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.media-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+}
+
+/* "View on YouTube" pill button on video cards */
+.video-card__watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--gov-key) 0%, var(--gov-key-dark) 100%);
+  border: 1px solid var(--gov-key-dark);
+  color: #fff;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 6px 16px -10px rgba(242, 101, 34, 0.75);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.video-card__watch svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.video-card__watch:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 22px -10px rgba(242, 101, 34, 0.85);
+}
+
+.video-card__watch:active {
+  transform: translateY(0);
+}
+
+@media (min-width: 901px) {
+  .news-page--videos .media-feed-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .news-page--instagram .media-feed-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .media-feed-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .media-card {
+    grid-template-columns: 1fr;
+  }
+
+  .media-card__media img {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .instagram-card__media img {
+    aspect-ratio: 1 / 1;
+  }
+}

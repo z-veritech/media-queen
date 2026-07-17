@@ -1,0 +1,25 @@
+{
+  "name": "media-queen",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build:logo": "node scripts/build-logo.mjs",
+    "build:favicon": "node scripts/build-favicon.mjs",
+    "build:og": "node scripts/build-og-image.mjs",
+    "prebuild": "node scripts/download-india-images.mjs && node scripts/fetch-blog.mjs && node scripts/fetch-youtube.mjs && node scripts/fetch-shorts.mjs && node scripts/fetch-instagram.mjs",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.5.2",
+    "sharp": "^0.35.3",
+    "vite": "^6.3.5"
+  }
+}

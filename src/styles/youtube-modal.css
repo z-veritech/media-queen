@@ -1,0 +1,193 @@
+/* === Homepage YouTube autoplay modal — draggable floating player === */
+.youtube-modal {
+  position: fixed;
+  z-index: 1150;
+  width: min(300px, calc(100vw - 16px));
+  margin: 0;
+  touch-action: none;
+}
+
+.youtube-modal--dragging {
+  z-index: 1300;
+}
+
+.youtube-modal__panel {
+  background: var(--white);
+  border: 1px solid var(--studio-border);
+  box-shadow: var(--shadow-card-hover);
+  overflow: hidden;
+}
+
+.youtube-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--gov-key);
+  color: var(--white);
+  border-bottom: 2px solid var(--band-warm);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.youtube-modal--dragging .youtube-modal__header {
+  cursor: grabbing;
+}
+
+.youtube-modal__heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.youtube-modal__live {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 0.55rem;
+}
+
+.youtube-modal__series {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.youtube-modal__channel {
+  font-size: 0.68rem;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.youtube-modal__controls {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.youtube-modal__control {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.youtube-modal__control:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.youtube-modal__body {
+  background: var(--panel-grey);
+}
+
+.youtube-modal__player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  line-height: 0;
+}
+
+.youtube-modal__player iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.youtube-modal__fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 168px;
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--gov-key-dark);
+}
+
+.youtube-modal__footer {
+  padding: 10px 12px 12px;
+}
+
+.youtube-modal__title {
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.youtube-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.youtube-modal__actions .btn {
+  flex: 1 1 auto;
+  justify-content: center;
+  min-width: 0;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.youtube-modal--minimized {
+  width: min(260px, calc(100vw - 16px));
+}
+
+.youtube-modal--minimized .youtube-modal__panel {
+  box-shadow: var(--shadow-card);
+}
+
+.youtube-modal--loading {
+  visibility: hidden;
+}
+
+@media (max-width: 480px) {
+  .youtube-modal {
+    width: min(280px, calc(100vw - 16px));
+  }
+
+  .youtube-modal__channel {
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .youtube-modal__live {
+    animation: none;
+  }
+}

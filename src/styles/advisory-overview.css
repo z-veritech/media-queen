@@ -1,0 +1,419 @@
+/* === Homepage advisory overview — journalist portfolio layout === */
+
+.advisory-overview--portfolio {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+  background: var(--white);
+  border: 1px solid var(--studio-border);
+  border-top: 4px solid var(--gov-key);
+  overflow: hidden;
+}
+
+.advisory-overview__inner {
+  position: relative;
+  padding: 0;
+}
+
+/* Masthead — editorial lead */
+.advisory-overview__masthead {
+  padding: 20px clamp(18px, 2.5vw, 28px) 18px;
+  border-bottom: 1px solid var(--studio-border);
+  background: linear-gradient(180deg, #faf8f5 0%, #ffffff 100%);
+}
+
+.advisory-overview__rail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+
+.advisory-overview__rail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.advisory-overview__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gov-key-dark);
+}
+
+.advisory-overview__rail-sep {
+  width: 1px;
+  height: 12px;
+  background: var(--studio-border);
+}
+
+.advisory-overview__meta {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.advisory-overview__cta {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 6px 12px;
+  border: 1px solid var(--studio-border);
+  background: var(--white);
+  transition: color var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.advisory-overview__cta:hover {
+  color: var(--gov-key-dark);
+  border-color: var(--gov-key);
+  background: var(--section-warm-bg);
+}
+
+.advisory-overview__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin: 0;
+  max-width: 28ch;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.advisory-overview.is-visible .advisory-overview__title {
+  animation: advisory-reveal 0.5s ease 0.1s forwards;
+}
+
+.advisory-overview__lead {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 62ch;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.advisory-overview.is-visible .advisory-overview__lead {
+  animation: advisory-reveal 0.5s ease 0.22s forwards;
+}
+
+/* Two-column portfolio body */
+.advisory-overview__columns {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.advisory-overview__column {
+  min-width: 0;
+  border-bottom: 1px solid var(--studio-border);
+}
+
+.advisory-overview__column:last-child {
+  border-bottom: none;
+}
+
+.advisory-overview__section-head {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 clamp(18px, 2.5vw, 28px);
+  background: var(--panel-grey);
+  border-bottom: 1px solid var(--studio-border);
+}
+
+.advisory-overview__section-head--sage {
+  border-left: 4px solid rgba(0, 129, 51, 0.45);
+}
+
+.advisory-overview__section-head--warm {
+  border-left: 4px solid var(--gov-key);
+}
+
+.advisory-overview__section-head h3 {
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Numbered assignment list */
+.advisory-overview__assignments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.advisory-overview__assignment {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 0;
+  border-bottom: 1px solid var(--studio-border);
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.advisory-overview.is-visible .advisory-overview__assignment {
+  animation: advisory-reveal 0.45s ease forwards;
+}
+
+.advisory-overview__assignment:last-child {
+  border-bottom: none;
+}
+
+.advisory-overview__assignment-num {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 14px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gov-key);
+  background: var(--section-warm-bg);
+  border-right: 1px solid var(--studio-border);
+}
+
+.advisory-overview__assignment-body {
+  padding: 12px clamp(14px, 2vw, 20px) 14px;
+  background: var(--white);
+}
+
+.advisory-overview__role-org {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.advisory-overview__role-title {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-primary);
+  margin: 0 0 5px;
+}
+
+.advisory-overview__role-text {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Campaigns column */
+.advisory-overview__campaigns-note {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+  padding: 14px clamp(18px, 2.5vw, 28px);
+  border-bottom: 1px solid var(--studio-border);
+  background: var(--white);
+}
+
+.advisory-overview__programmes {
+  padding: 14px clamp(18px, 2.5vw, 28px) 16px;
+  background: var(--white);
+}
+
+.advisory-overview__programmes-label {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gov-warm);
+}
+
+.advisory-overview__campaign-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.advisory-overview__campaign-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 1.15vw, 0.78rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.advisory-overview.is-visible .advisory-overview__campaign-tag {
+  animation: advisory-reveal 0.35s ease forwards;
+}
+
+.advisory-overview__campaign-tag--sage {
+  border: 1px solid rgba(0, 129, 51, 0.22);
+  background: rgba(0, 129, 51, 0.05);
+  color: var(--gov-sage-dark);
+}
+
+.advisory-overview__campaign-tag--warm {
+  border: 1px solid rgba(242, 101, 34, 0.3);
+  background: var(--gov-key-soft);
+  color: var(--gov-key-dark);
+}
+
+/* Pull quote — editorial closer */
+.advisory-overview__pullquote-wrap {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--studio-border);
+  background: var(--section-warm-bg);
+}
+
+.advisory-overview__pullquote {
+  margin: 0;
+  padding: 18px clamp(18px, 2.5vw, 28px) 8px;
+  font-family: var(--font-heading);
+  font-size: clamp(0.92rem, 1.5vw, 1.02rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text-primary);
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.advisory-overview.is-visible .advisory-overview__pullquote {
+  animation: advisory-reveal 0.5s ease 0.5s forwards;
+}
+
+.advisory-overview__pullquote-mark {
+  color: var(--gov-key);
+  font-style: normal;
+  font-weight: 700;
+  margin-right: 2px;
+}
+
+.advisory-overview__pullquote-credit {
+  padding: 0 clamp(18px, 2.5vw, 28px) 16px;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+@keyframes advisory-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 768px) {
+  .advisory-overview__masthead {
+    padding: 22px clamp(22px, 3vw, 32px) 20px;
+  }
+
+  .advisory-overview__title {
+    max-width: none;
+  }
+
+  .advisory-overview__columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .advisory-overview__column {
+    border-bottom: none;
+  }
+
+  .advisory-overview__column:first-child {
+    border-right: 1px solid var(--studio-border);
+  }
+
+  .advisory-overview__assignment {
+    grid-template-columns: 48px minmax(0, 1fr);
+  }
+
+  .advisory-overview__assignment-num {
+    padding-top: 16px;
+    font-size: 0.78rem;
+  }
+
+  .advisory-overview__pullquote-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 24px;
+  }
+
+  .advisory-overview__pullquote {
+    padding-bottom: 18px;
+  }
+
+  .advisory-overview__pullquote-credit {
+    padding-bottom: 18px;
+    padding-right: clamp(22px, 3vw, 32px);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) {
+  .advisory-overview__title {
+    font-size: 1.75rem;
+  }
+
+  .advisory-overview__lead {
+    font-size: 0.92rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .advisory-overview__title,
+  .advisory-overview__lead,
+  .advisory-overview__assignment,
+  .advisory-overview__campaign-tag,
+  .advisory-overview__pullquote {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .advisory-overview--portfolio::before {
+    width: 50%;
+    background-color: var(--gov-key);
+    animation: none;
+  }
+}

@@ -1,0 +1,163 @@
+/* === Compact headline columns — four category lists in a row === */
+.headline-cols {
+  width: 100%;
+  max-width: 100%;
+}
+
+.headline-cols__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+}
+
+.headline-cols__col {
+  min-width: 0;
+}
+
+/* Category header */
+.headline-cols__cat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--studio-border);
+  transition: color 0.2s ease;
+}
+
+.headline-cols__cat::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 56px;
+  height: 3px;
+  background: var(--gov-key);
+  border-radius: 2px;
+}
+
+.headline-cols__cat span {
+  position: relative;
+  padding-left: 12px;
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.headline-cols__cat span::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 1em;
+  background: var(--gov-key);
+  border-radius: 2px;
+}
+
+.headline-cols__cat svg {
+  flex-shrink: 0;
+  color: var(--gov-key);
+  transition: transform 0.2s ease;
+}
+
+.headline-cols__cat:hover {
+  color: var(--gov-key-dark);
+}
+
+.headline-cols__cat:hover svg {
+  transform: translateX(3px);
+}
+
+/* Headline list */
+.headline-cols__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.headline-cols__list li + li {
+  border-top: 1px solid var(--studio-border);
+}
+
+.headline-cols__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  margin: 0 -8px;
+  border-radius: 8px;
+  color: inherit;
+  transition: background 0.2s ease;
+}
+
+.headline-cols__item:hover {
+  background: var(--gov-key-soft);
+}
+
+.headline-cols__media {
+  flex-shrink: 0;
+  width: 68px;
+  height: 50px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--panel-grey);
+  line-height: 0;
+}
+
+.headline-cols__media img,
+.headline-cols__media .img-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.headline-cols__item:hover .headline-cols__media img {
+  transform: scale(1.06);
+}
+
+.headline-cols__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s ease;
+}
+
+.headline-cols__item:hover .headline-cols__title {
+  color: var(--gov-key-dark);
+}
+
+/* Two columns on tablet, four on desktop */
+@media (min-width: 560px) {
+  .headline-cols__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 34px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .headline-cols__grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headline-cols__media img {
+    transition: none;
+  }
+}

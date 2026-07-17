@@ -1,0 +1,239 @@
+/* === Homepage blog showcase — editorial featured + headline list === */
+
+.blog-showcase {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+
+.blog-showcase__inner {
+  padding: 0;
+}
+
+/* --- Two news sections in a row --- */
+.blog-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.blog-cols__col {
+  min-width: 0;
+}
+
+/* Shared date stamp */
+.blog-cols__date {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Category header */
+.blog-cols__cat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--studio-border);
+  transition: color 0.2s ease;
+}
+
+/* Saffron accent segment sitting on the header underline */
+.blog-cols__cat::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 64px;
+  height: 3px;
+  background: var(--gov-key);
+  border-radius: 2px;
+}
+
+.blog-cols__cat span {
+  position: relative;
+  padding-left: 14px;
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Small saffron tick before the category name */
+.blog-cols__cat span::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 1.05em;
+  background: var(--gov-key);
+  border-radius: 2px;
+}
+
+.blog-cols__cat svg {
+  flex-shrink: 0;
+  color: var(--gov-key);
+  transition: transform 0.2s ease;
+}
+
+.blog-cols__cat:hover {
+  color: var(--gov-key-dark);
+}
+
+.blog-cols__cat:hover svg {
+  transform: translateX(3px);
+}
+
+/* Lead + list layout inside a column */
+.blog-cols__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+/* Lead story */
+.blog-cols__lead {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: inherit;
+}
+
+.blog-cols__lead-media {
+  aspect-ratio: 16 / 10;
+  background: var(--panel-grey);
+  line-height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 10px 26px -18px rgba(26, 20, 16, 0.5);
+}
+
+.blog-cols__lead-media img,
+.blog-cols__lead-media .img-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.blog-cols__lead:hover .blog-cols__lead-media img {
+  transform: scale(1.05);
+}
+
+.blog-cols__lead-title {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--text-primary);
+  margin: 0;
+  transition: color 0.2s ease;
+}
+
+.blog-cols__lead:hover .blog-cols__lead-title {
+  color: var(--gov-key-dark);
+}
+
+/* Headline list */
+.blog-cols__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.blog-cols__list li + li {
+  border-top: 1px solid var(--studio-border);
+}
+
+.blog-cols__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 8px;
+  margin: 0 -8px;
+  border-radius: 8px;
+  color: inherit;
+  transition: background 0.2s ease;
+}
+
+.blog-cols__item:hover {
+  background: var(--gov-key-soft);
+}
+
+.blog-cols__item-body {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.blog-cols__item-title {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--text-primary);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s ease;
+}
+
+.blog-cols__item:hover .blog-cols__item-title {
+  color: var(--gov-key-dark);
+}
+
+.blog-cols__item-media {
+  flex-shrink: 0;
+  width: 92px;
+  height: 66px;
+  background: var(--panel-grey);
+  overflow: hidden;
+  line-height: 0;
+  border-radius: 8px;
+}
+
+.blog-cols__item-media img,
+.blog-cols__item-media .img-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.blog-cols__item:hover .blog-cols__item-media img {
+  transform: scale(1.06);
+}
+
+/* Two columns side by side */
+@media (min-width: 768px) {
+  .blog-cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+  }
+
+  .blog-cols__row {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-cols__lead-media img,
+  .blog-cols__item-media img {
+    transition: none;
+  }
+}

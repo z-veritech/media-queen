@@ -1,0 +1,60 @@
+export const SOCIAL_LINKS = [
+  {
+    id: 'linkedin',
+    label: 'LinkedIn',
+    handle: '@manoranjana-sinh',
+    url: 'https://www.linkedin.com/in/manoranjana-sinh-30870a12',
+    description: 'Featured posts, commentary, and professional updates.',
+    category: 'social',
+  },
+  {
+    id: 'x',
+    label: 'X (Twitter)',
+    handle: '@manoranjana',
+    url: 'https://x.com/manoranjana',
+    description: 'Real-time opinion and analysis on news and public affairs.',
+    category: 'social',
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    handle: '@manoranjanagupta',
+    url: 'https://www.instagram.com/manoranjanagupta/',
+    description: 'Behind-the-scenes media work and public commentary.',
+    category: 'social',
+  },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    handle: '@manoranjanagupta',
+    url: 'https://www.facebook.com/manoranjanagupta',
+    description: 'Columns, clips, and conversation with a wider audience.',
+    category: 'social',
+  },
+  {
+    id: 'youtube',
+    label: 'YouTube',
+    handle: 'The Last Word with Manoranjana',
+    url: 'https://www.youtube.com/@thelastwordwithmanoranjana',
+    description: 'Video commentary and the flagship broadcast segment.',
+    category: 'broadcast',
+  },
+  {
+    id: 'eurasia-review',
+    label: 'Eurasia Review',
+    handle: 'Columnist',
+    url: 'https://www.eurasiareview.com/author/manoranjana-gupta/',
+    description: 'Op-eds on geopolitics, trade, elections, and foreign policy.',
+    category: 'publishing',
+  },
+  {
+    id: 'wordpress',
+    label: 'Blog',
+    handle: 'manoranjana2019',
+    url: 'https://manoranjana2019.wordpress.com/',
+    description: 'Long-form writing on media, Northeast India, and public life.',
+    category: 'publishing',
+  },
+];
+
+export const SOCIAL_BY_ID = Object.fromEntries(SOCIAL_LINKS.map((link) => [link.id, link]));

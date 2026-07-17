@@ -1,0 +1,154 @@
+/* === Social channel cards — sidebar profile links === */
+
+.social-channel-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  gap: 12px 14px;
+  padding: 14px;
+  text-decoration: none;
+  color: inherit;
+  background: linear-gradient(145deg, #fffdf9 0%, #f5f0e8 55%, #efe8de 100%);
+  border: 1px solid rgba(200, 194, 184, 0.9);
+  box-shadow: 0 4px 16px rgba(26, 20, 16, 0.07);
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.social-channel-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 129, 51, 0.45);
+  box-shadow: 0 10px 24px rgba(26, 20, 16, 0.12);
+}
+
+.social-channel-card--youtube {
+  border-top: 3px solid #c4302b;
+}
+
+.social-channel-card--instagram {
+  border-top: 3px solid #e6683c;
+}
+
+.social-channel-card__icon-wrap {
+  grid-row: 1 / span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  color: var(--white);
+  box-shadow: 0 6px 18px rgba(26, 20, 16, 0.18);
+}
+
+.social-channel-card--youtube .social-channel-card__icon-wrap {
+  background: linear-gradient(145deg, #ff4e45 0%, #c4302b 100%);
+}
+
+.social-channel-card--instagram .social-channel-card__icon-wrap {
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.social-channel-card__icon-wrap svg {
+  width: 24px;
+  height: 24px;
+}
+
+.social-channel-card__body {
+  min-width: 0;
+}
+
+.social-channel-card__eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gov-warm);
+  margin-bottom: 4px;
+}
+
+.social-channel-card__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.social-channel-card__handle {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.social-channel-card__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.social-channel-card__stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(200, 194, 184, 0.75);
+}
+
+.social-channel-card__stat-num {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.social-channel-card__stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.social-channel-card__cta {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 14px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gov-key-dark);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(193, 77, 21, 0.28);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.social-channel-card:hover .social-channel-card__cta {
+  background: var(--gov-key);
+  border-color: var(--gov-key);
+  color: var(--white);
+}
+
+.social-channel-card--instagram:hover .social-channel-card__cta {
+  background: #e6683c;
+  border-color: #e6683c;
+}
+
+.social-channel-card--youtube:hover .social-channel-card__cta {
+  background: #c4302b;
+  border-color: #c4302b;
+}

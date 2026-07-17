@@ -1,0 +1,20 @@
+{
+  "name": "Manoranjana Gupta — The Media Queen of India",
+  "short_name": "Manoranjana Gupta",
+  "description": "Manoranjana Gupta — journalist turned entrepreneur and advocacy professional. Two decades pioneering media across Northeast India and shaping public policy, government advocacy and corporate communication.",
+  "icons": [
+    {
+      "src": "/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#0A1F3D",
+  "background_color": "#0A1F3D",
+  "display": "standalone"
+}

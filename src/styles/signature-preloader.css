@@ -1,0 +1,150 @@
+.sig-preloader-lock {
+  overflow: hidden;
+}
+
+.sig-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(120% 120% at 50% 38%, #ffffff 0%, #f6f2ea 60%, #efe9dd 100%);
+  opacity: 1;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.sig-preloader::before {
+  /* thin saffron top accent, matches site chrome */
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #f26522, #f58a55, #f26522);
+}
+
+.sig-preloader--exit {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sig-preloader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  transform: translateY(0);
+  transition: transform 0.7s ease;
+}
+
+.sig-preloader--exit .sig-preloader__inner {
+  transform: translateY(-10px);
+}
+
+.sig-preloader__mark {
+  position: relative;
+  width: min(440px, 74vw);
+}
+
+.sig-preloader__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Indigo signature ink on the warm paper background */
+  filter: drop-shadow(0 6px 18px rgba(40, 40, 90, 0.14));
+  clip-path: inset(0 100% 0 0);
+  animation: sig-draw 1.9s cubic-bezier(0.76, 0, 0.24, 1) 0.25s forwards;
+}
+
+/* Travelling ink tip that follows the reveal edge */
+.sig-preloader__pen {
+  position: absolute;
+  top: 44%;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #2c2c68;
+  box-shadow: 0 0 10px 3px rgba(44, 44, 104, 0.5);
+  opacity: 0;
+  animation: sig-pen 1.9s cubic-bezier(0.76, 0, 0.24, 1) 0.25s forwards;
+}
+
+.sig-preloader__rule {
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f26522, transparent);
+  animation: sig-rule 0.7s ease 2.05s forwards;
+}
+
+.sig-preloader__caption {
+  font-family: var(--font-mono, 'Roboto Mono', monospace);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #4a4a55;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: sig-fade-up 0.8s ease 2.25s forwards;
+}
+
+@keyframes sig-draw {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes sig-pen {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes sig-rule {
+  to {
+    width: min(200px, 52vw);
+  }
+}
+
+@keyframes sig-fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sig-preloader__img {
+    clip-path: none;
+    animation: none;
+  }
+  .sig-preloader__pen {
+    display: none;
+  }
+  .sig-preloader__rule {
+    width: min(200px, 52vw);
+    animation: none;
+  }
+  .sig-preloader__caption {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
